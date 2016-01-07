@@ -11,9 +11,7 @@ As the original code was coming to life, it was decided that rather than re-writ
 
 The ZTSniff core framework is built using several existing Open Source libraries. These libraries currently (as of January 2016) include:
 
-* Glib 2.0 - Used primarily for data structures and Asynchronous Queues (used for thread communication)
+* Glib 2.0 - Used primarily for data structures and Asynchronous Queues (used for thread communication) but also as a threads wrapper. Although Glib utilises POSIX threads under the hood on most systems, calls to the pthread library are not used, only the Glib wrappers
 * LibXML 2.0 - Made available so plugins have access to XML parsing functionality (initially utilised in the SSDP sniffer plugin, available in the existing source tree)
 * LibPCap 1.5 - It wouldn't be a packet sniffer application without LibPcap. Plugin developers should rarely need the services of LibPcap directly, however, as the core framework takes care of session setup
 * LibCurl 7.35.0 - Another library brought in for functionality required by the SSDP sniffer plugin, Curl allows simple retrieval of data from almost any URL you could think of. In the case of SSDP, curl is used to download XML descriptor files from devices, as advertised in SSDP Notify messages.
-* PThreads - The standard POSIX Threads library. Similar to LibPcap, plugin developers won't need to utilise this library directly as threads are managed by the core framework code.
-Use of the functionality of these libraries is automatically available to plugin developers with no additional linkage requirements, as all symbols are loaded as the core framework loads.
