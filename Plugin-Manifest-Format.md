@@ -33,11 +33,18 @@ These defined symbols specify enough space for the required strings and the term
 
 
 
-The `name` is purely used for descriptive, Human-readable purposes. Eg. 'HTTP Proxy Detector 5.1'
+The `name` is purely used for descriptive, Human-readable purposes. Eg. `'HTTP Proxy Detector 5.1'`
 
-The `filter` field is the text that will be used as the BPF (Berkley Packet Filter) filter string that will be compiled and applied to the PCap instance used for this plugin. Eg. 'tcp port 80 or 8080'
+The `filter` field is the text that will be used as the BPF (Berkley Packet Filter) filter string that will be compiled and applied to the PCap instance used for this plugin. Eg. `'tcp port 80 or 8080'`
 
-The `tag` field is used for a short 'tag' to display as a brief output. Eg. 'ProxyDet5'
+The `tag` field is used for a short 'tag' to display as a brief output. Eg. `'ProxyDet5'`
 
 ## The Capture Function
 This routine will be provided as an argument to a call to `pcap_loop()`, made by a wrapper function provided by the core framework code. This wrapper function is `zt_capture_stub()`. This means that the function definition matches that specified by the LibPcap library as a `pcap_handler`. See the documentation for `pcap_loop()` for more information on specifics as ZTSniff is essentially just acting as a simple wrapper to LibPcap functionality in the capture thread.
+
+## The Process Function
+text
+## The Asynchronous Queue
+text
+## Functionality Provided by LibPCap
+text
