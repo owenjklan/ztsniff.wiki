@@ -4,8 +4,7 @@ This page provides a brief summary of the format of the Plugin Manifest that is 
 ## The _zt_plugin_ structure
 The _zt_plugin_ structure is defined in [zt-plugin.h](https://github.com/owenjklan/ztsniff/blob/master/zt-plugin.h) as follows:
 
-`
-struct _zt_plugin {
+`struct _zt_plugin {
     char name[ZT_PLUGIN_NAME_MAX]; /** Name of our plugin */
     char tag[ZT_PLUGIN_TAG_MAX]; /** "Tag" string for our plugin */
     char filter[ZT_PLUGIN_FILTER_MAX]; /** BPF Filter code string for our plugin */
@@ -18,4 +17,5 @@ struct _zt_plugin {
     void *handle;               /** Handle used by the dynamic loader. */
     struct _zt_plugin *next;    /** List-maintenance pointer for loaded plugins */
   #endif /** _ZT_INTERNAL */
-};   /**  struct  _zt_plugin  */`
+};   /**  struct  _zt_plugin  */
+typedef struct _zt_plugin zt_plugin;`
