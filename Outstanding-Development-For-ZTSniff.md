@@ -41,8 +41,16 @@ For example, the SSDP plugin is looking for Notify and Destroy methods in SSDP p
 Once again, this discussion is purely theoretical at this stage.
 
 ## Completion of Sniffer Plugin API
-The existing plugin API for sniffers focuses on the minimum requirements of load/unload and the functions that all plugins are required to supply to feed their framework-supplied Producer and Consumer threads. The existing API can be summarised as:
+The existing plugin API for sniffers focuses on the minimum requirements of load/unload and the functions that all plugins are required to supply to feed their framework-supplied Producer and Consumer threads.
 
+Plugin code specifies a **zt_plugin** data structure that is to be named _manifest_. This structure is populated with data items for Plugin Name, BPF Filter etc as well as function pointers for required functionality. When a plugin is loaded, this structure will be sought out by the core framework and if it isn't found, or any required fields are NULL, then plugin loading will fail. NOTE: At startup, if ZTSniff fails to load ANY plugins, then execution will be aborted.
+
+At present, aside from static informational fields, the only function pointers present are for the 'Capture' routine and the 'Process' routine. Each of these routines will be used as the start routine for a separate thread. The 'Capture' routine (Field: __f_capture_) is utilised to receive filtered packets from the PCap library, do any application-specific filtering and place any packets of interest onto an Asynchronous Queue (as provided by GLib). The 'Process' routine (Field: __f_process_) runs in it's own thread and receives a handle to the same Async. Queue that the capture routine is writing to. It pops packets of interest off the queue and from here, any data operations or reporting can be done. Ultimately, from the 'Process' routine, a plugin can do anything it wishes that a C program can do.
+
+A mechanism is in place for plugins to communicate back with the "Master Thread". The Master thread is the original thread that existed from program launch. Once plugins are loaded, the Master goes to sleep, waiting for command messages to come from an Asynchronous Queue. This queue is currently used so that the UI framework can signal that the program is to be shut down but it is also envisioned that other services can be provided to plugins, under the management of the core framework. For example, seeing as the Producer/Consumer thread model is very basic but very useful for many processing tasks, ultimately there will be a means for plugins to request arbitrary thread pairs that come with an Async. Queue for communication purposes. When the plugin is finished, it can then signal to the core that the given thread pair can be cleaned-up and terminated.
 
 ## Completion of UI Plugin API
+Rather than build the core framework around a specific UI toolkit (eg. console, Qt, Gtk etc), the User Interface is provided by a separate plugin which has it's own API. This way, plugins can request generic UI widgets, like lists, menu windows, dialog boxes etc.
+
 ## Code Base Documentation
+Although far from totally devoid of (what are believed to be) useful comments, the code base could benefit from a uniform approach to documentation. Doxygen is being considered as the tool of choice at this stage and small portions of the existing header files have had their comments modified to a more Doxygen friendly format. This will be a necessity as more developers come onto the project.
