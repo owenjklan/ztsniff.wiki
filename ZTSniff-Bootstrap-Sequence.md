@@ -15,6 +15,23 @@ The sequence of events that the ZTSniff core takes at start-up are summarised be
 The ZTSniff Core provides two functions that offer `printf()`-like functionality, but using
 an asynchronous queue to act as a buffer. The library functions "print" onto the queue and a thread dedicated to servicing a single stream will read the line from the queue and output in a manner appropriate for the loaded UI plugin.
 
+```c
+void ztprint(char *tag, char *f, ...)
+```
+**ztprint()** works just like the standard printf() function, except the first parameter is a short tag to prefix the output with.
+
+Example:
+```c
+ztprint(" ZT-IO ", "Framework initialisation finished successfully\n");
+```
+The above code comes from the UI loading code and is a simple example with no format string parameters.
+
+```c
+ztprint(MYTAG,"M-SEARCH|%s|%s\n",
+			ssdp_shorten_urn_type(line[1]),
+			ssdp_shorten_urn_class(line[1]));
+```
+
 ## Load plugins into memory
 ## Setup resources for each plugin:
 ### Create PCap context and apply compiled BPF filter
