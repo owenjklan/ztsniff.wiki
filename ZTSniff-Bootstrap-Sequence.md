@@ -31,12 +31,27 @@ ztprint(MYTAG,"M-SEARCH|%s|%s\n",
 			ssdp_shorten_urn_type(line[1]),
 			ssdp_shorten_urn_class(line[1]));
 ```
+Is a short snippet from the developmental SSDP Sniffer plugin, available in the `plugins/` directory of the main source tree. `MYTAG` is a `#define` of a string constant, eg. "xUPnPx", used here for the _`tag`_ parameter of calls to `ztprintf()`.
+
+An example line of the above output would be: 
+
+`[xUPnPx  ] M-SEARCH|U-PnP Device|MediaServer:1`;
 
 ## Load plugins into memory
-## Setup resources for each plugin:
+Plugin files are individually parsed and loaded into memory. Plugins are essentially checked for all required symbols and a copy of the Plugin Manifest is loaded and saved into a linked list of loaded plugins.
+
+## Setup resources for each plugin
 ### Create PCap context and apply compiled BPF filter
+Before launch of the capture and processing threads, the core will do the work necessary to provide a LibPCap context to the capture thread.
+
 ### Create ASyncQueue for thread pair communication
+Both threads will also receive a handle to an asynchronous queue, known only to this thread pair.
+
 ### Threads created and started. Capturing thread first, Process thread next
+Capture thread is called. Thread execution starts with the capture wrapper function, `zt_capture_stub()`, defined in ztsniff.c. The capture function can begin writing packets of interest onto the async. queue without the process thread having started.
+
+The Process thread is launched last. It receives a handle to the async. queue (which the thread will _pop_ from), as well as a pointer to it's `zt_plugin` structure. A 'this' reference of sorts.
+
 ## Load UI Framework
 ## Wait for confirmation from user before switching from console to UI
 ## Setup key bindings for built-in commands
