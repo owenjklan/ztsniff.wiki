@@ -1,0 +1,23 @@
+# ZTSniff Bootstrap Sequence
+The sequence of events that the ZTSniff core takes at start-up are summarised below:
+
+1. Setup communication queues for basic I/O
+2. Load plugins into memory
+3. Setup resources for each plugin:
+  1. Create PCap context and apply compiled BPF filter
+  2. Create ASyncQueue for thread pair communication
+  3. Threads created and started. Capturing thread first, Process thread next
+4. Load UI Framework. Wait for confirmation from user before switching from console to UI
+5. Setup key bindings for built-in commands
+6. Enter ZTSniff main loop
+
+## Setup communication queues for basic I/O
+## Load plugins into memory
+## Setup resources for each plugin:
+### Create PCap context and apply compiled BPF filter
+### Create ASyncQueue for thread pair communication
+### Threads created and started. Capturing thread first, Process thread next
+## Load UI Framework
+## Wait for confirmation from user before switching from console to UI
+## Setup key bindings for built-in commands
+## Enter ZTSniff main loop
