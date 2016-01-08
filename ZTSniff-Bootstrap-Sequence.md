@@ -42,17 +42,21 @@ Plugin files are individually parsed and loaded into memory. Plugins are essenti
 
 ## Setup resources for each plugin
 ### Create PCap context and apply compiled BPF filter
-Before launch of the capture and processing threads, the core will do the work necessary to provide a LibPCap context to the capture thread.
+Before launch of the capture and processing threads, the core will do the work necessary to provide a LibPCap context to the capture thread. The core framework will also take the plugin's filter string, as defined in it's manifest, and compile it as a BPF (Berkley Packet Filter) program and apply that to the pcap context.
 
 ### Create ASyncQueue for thread pair communication
-Both threads will also receive a handle to an asynchronous queue, known only to this thread pair.
+Both threads will also receive a handle to an asynchronous queue, known only to this thread pair. The thread management and data structures handling is done utilising the GLib 2.0 library.
 
-### Threads created and started. Capturing thread first, Process thread next
+### Threads created and started
 Capture thread is called. Thread execution starts with the capture wrapper function, `zt_capture_stub()`, defined in ztsniff.c. The capture function can begin writing packets of interest onto the async. queue without the process thread having started.
 
 The Process thread is launched last. It receives a handle to the async. queue (which the thread will _pop_ from), as well as a pointer to it's `zt_plugin` structure. A 'this' reference of sorts.
 
 ## Load UI Framework
+
 ## Wait for confirmation from user before switching from console to UI
+
 ## Setup key bindings for built-in commands
+
 ## Enter ZTSniff main loop
+From this point the master thread will try to pop master call commands from the master communications queue. This will happen in a loop until an exit command has been received, probably from the UI threads. Using the asynchronous queue means that the master thread will be put to sleep until there is something to pop from the queue.
