@@ -12,6 +12,9 @@ The sequence of events that the ZTSniff core takes at start-up are summarised be
 6. Enter ZTSniff main loop
 
 ## Setup communication queues for basic I/O
+The ZTSniff Core provides two functions that offer `printf()`-like functionality, but using
+an asynchronous queue to act as a buffer. The library functions "print" onto the queue and a thread dedicated to servicing a single stream will read the line from the queue and output in a manner appropriate for the loaded UI plugin.
+
 ## Load plugins into memory
 ## Setup resources for each plugin:
 ### Create PCap context and apply compiled BPF filter
